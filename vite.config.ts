@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Tauri v2 passes TAURI_ENV_DEBUG as a string, and 'false' is truthy.
+// Tauri v2 sets TAURI_ENV_DEBUG to the string 'true' for debug builds; compare it explicitly.
 const isDebug = process.env.TAURI_ENV_DEBUG === 'true'
 
 // https://vite.dev/config/
