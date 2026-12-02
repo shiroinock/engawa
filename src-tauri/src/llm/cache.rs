@@ -38,7 +38,8 @@ impl LlmCache {
         hasher.update(context.shell_type.as_bytes());
 
         let result = hasher.finalize();
-        format!("{:x}", result)
+        // sha2 0.11 の出力は LowerHex を実装しないので、バイトごとに16進へ直す
+        result.iter().map(|b| format!("{b:02x}")).collect()
     }
 
     /// キャッシュから値を取得
